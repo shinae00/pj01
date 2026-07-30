@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { CuttingPlanLayout } from "./layouts/CuttingPlanLayout";
 import { MaterialInLayout } from "./layouts/MaterialInLayout";
 import { MaterialOutLayout } from "./layouts/MaterialOutLayout";
+import { OutsourcingCutLayout } from "./layouts/OutsourcingCutLayout";
+import { OutsourcingLayout } from "./layouts/OutsourcingLayout";
 import { ShipmentDetailLayout } from "./layouts/ShipmentDetailLayout";
 import { DailyOutputLayout } from "./layouts/DailyOutputLayout";
 import { StyleRatioPlanLayout } from "./layouts/StyleRatioPlanLayout";
@@ -15,6 +17,8 @@ import { CuttingPlanWeeklyPage } from "./pages/CuttingPlanWeeklyPage";
 import { MaterialInListView } from "./pages/MaterialInListView";
 import { MaterialOutDetailPage } from "./pages/MaterialOutDetailPage";
 import { MaterialOutListView } from "./pages/MaterialOutListView";
+import { OutsourcingCutHistoryPage } from "./pages/OutsourcingCutHistoryPage";
+import { OutsourcingHistoryPage } from "./pages/OutsourcingHistoryPage";
 import { ShipmentDetailPage } from "./pages/ShipmentDetailPage";
 
 export default function App() {
@@ -29,6 +33,14 @@ export default function App() {
 
         <Route element={<MaterialOutLayout />}>
           <Route path="/material-out" element={<MaterialOutListView />} />
+        </Route>
+
+        <Route element={<OutsourcingLayout />}>
+          <Route path="/outsourcing" element={<OutsourcingHistoryPage />} />
+        </Route>
+
+        <Route element={<OutsourcingCutLayout />}>
+          <Route path="/cutting-plan/outsourcing" element={<OutsourcingCutHistoryPage />} />
         </Route>
 
         <Route element={<CuttingPlanLayout />}>

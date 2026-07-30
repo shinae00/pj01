@@ -7,13 +7,14 @@ const spreadingCuttingSubItems = [
   { label: "Cutting Plan(Weekly)", to: "/cutting-plan/weekly" },
   { label: "Cutting Plan(Ratio)", to: "/cutting-plan/ratio" },
   { label: "Daily Output", to: "/cutting-plan/daily-output/item" },
-  { label: "Outsourcing" },
+  { label: "Outsourcing", to: "/cutting-plan/outsourcing" },
 ] as const;
 
 const mesItems = [
   { label: "Warehouse", icon: figmaAssets.iconWarehouse, expandable: true, chevron: "down" as const },
   { label: "Material - IN", to: "/container-in", affiliation: true },
   { label: "Material - OUT", to: "/material-out", affiliation: true, affiliationActive: true },
+  { label: "Outsourcing", to: "/outsourcing", affiliation: true, affiliationActive: true },
   {
     label: "Spreading & Cutting",
     icon: figmaAssets.iconSpreadingCutting,
@@ -37,6 +38,10 @@ function isMaterialOutRoute(pathname: string) {
   return pathname.startsWith("/material-out");
 }
 
+function isOutsourcingRoute(pathname: string) {
+  return pathname.startsWith("/outsourcing");
+}
+
 function isCuttingPlanWeeklyRoute(pathname: string) {
   return pathname.startsWith("/cutting-plan/weekly");
 }
@@ -49,10 +54,15 @@ function isDailyOutputRoute(pathname: string) {
   return pathname.startsWith("/cutting-plan/daily-output");
 }
 
+function isOutsourcingCutRoute(pathname: string) {
+  return pathname.startsWith("/cutting-plan/outsourcing");
+}
+
 function isSpreadingCuttingSubRoute(pathname: string, to?: string) {
   if (to === "/cutting-plan/weekly") return isCuttingPlanWeeklyRoute(pathname);
   if (to === "/cutting-plan/ratio") return isCuttingPlanRatioRoute(pathname);
   if (to === "/cutting-plan/daily-output/item") return isDailyOutputRoute(pathname);
+  if (to === "/cutting-plan/outsourcing") return isOutsourcingCutRoute(pathname);
   return false;
 }
 
@@ -165,7 +175,9 @@ export function MonolisSidebar() {
                 ? isMaterialInRoute(pathname)
                 : item.label === "Material - OUT"
                   ? isMaterialOutRoute(pathname)
-                  : false;
+                  : item.label === "Outsourcing"
+                    ? isOutsourcingRoute(pathname)
+                    : false;
 
             return (
               <NavItem
